@@ -1,11 +1,11 @@
 # STAGE 1: Build dependency wheelhouse
-FROM python:3.11-slim AS builder
+FROM python:3.15-slim AS builder
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir --user -r requirements.txt
 
 # STAGE 2: Lightweight production runtime
-FROM python:3.11-slim AS runner
+FROM python:3.15-slim AS runner
 WORKDIR /app
 
 # 1. Create a system user and group with no login shell and fixed UID/GID
